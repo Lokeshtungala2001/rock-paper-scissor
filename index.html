@@ -1,65 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Rock Paper Scissors</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      margin-top: 50px;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .game-box {
+    background: white;
+    padding: 20px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+  }
+
+  button {
+    flex: 1;
+    margin: 5px;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #667eea;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #5a67d8;
+  }
+
+  #result {
+    font-size: 18px;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 20px;
     }
     button {
-      padding: 10px 20px;
-      font-size: 16px;
-      margin: 10px;
-      cursor: pointer;
+      font-size: 14px;
+      padding: 10px;
     }
-    #result {
-      font-size: 20px;
-      margin-top: 20px;
-      font-weight: bold;
-    }
-  </style>
-  
-  <script>
-    function play(userChoice) {
-      const choices = ["rock", "paper", "scissors"];
-      const computerChoice = choices[Math.floor(Math.random() * 3)];
-
-      let result = "";
-
-      if (userChoice === computerChoice) {
-        result = "It's a Draw 🤝";
-      } 
-      else if (
-        (userChoice === "rock" && computerChoice === "scissors") ||
-        (userChoice === "scissors" && computerChoice === "paper") ||
-        (userChoice === "paper" && computerChoice === "rock")
-      ) {
-        result = "You Win 🎉";
-      } 
-      else {
-        result = "You Lose 😢";
-      }
-
-      document.getElementById("result").innerHTML =
-        `You chose <b>${userChoice}</b><br>
-         Computer chose <b>${computerChoice}</b><br><br>
-         ${result}`;
-    }
-  </script>
+  }
+</style>
 </head>
+
 <body>
 
+<div class="game-box">
   <h1>🪨 Rock Paper Scissors ✂️</h1>
 
-  <button onclick="play('rock')">Rock</button>
-  <button onclick="play('paper')">Paper</button>
-  <button onclick="play('scissors')">Scissors</button>
+  <div class="buttons">
+    <button onclick="play('rock')">Rock</button>
+    <button onclick="play('paper')">Paper</button>
+    <button onclick="play('scissors')">Scissors</button>
+  </div>
 
   <div id="result"></div>
+</div>
 
+<script>
+  function play(userChoice) {
+    const choices = ["rock", "paper", "scissors"];
+    const computerChoice = choices[Math.floor(Math.random() * 3)];
+    let result = "";
+
+    if (userChoice === computerChoice) {
+      result = "Draw 🤝";
+    } 
+    else if (
+      (userChoice === "rock" && computerChoice === "scissors") ||
+      (userChoice === "paper" && computerChoice === "rock") ||
+      (userChoice === "scissors" && computerChoice === "paper")
+    ) {
+      result = "You Win 🎉";
+    } 
+    else {
+      result = "You Lose 😢";
+    }
+
+    document.getElementById("result").innerHTML = `
+      You chose <b>${userChoice}</b><br>
+      Computer chose <b>${computerChoice}</b><br><br>
+      ${result}
+    `;
+  }
+</script>
 
 </body>
 </html>
